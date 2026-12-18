@@ -10,8 +10,8 @@
 
 ```sh
 npm install
-npm run db:generate
 npm run build
+npx wrangler d1 execute site-creator-d1 --local --config dist/server/wrangler.json --file drizzle/0000_warm_longshot.sql --persist-to .wrangler/state
 npm run start
 ```
 

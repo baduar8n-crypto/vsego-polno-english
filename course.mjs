@@ -1,3 +1,4 @@
+import { advanced } from './advanced.mjs';
 import { topics } from './topics.mjs';
 import { conversations } from './dialogues.mjs';
 
@@ -241,6 +242,8 @@ for (const lesson of course) {
   const { stage, skill } = progression.get(lesson.unit);
   Object.assign(lesson, {stage, skill});
 }
+
+advanced(course, arrange);
 
 export const phrases = [
   ['One step at a time.', 'Шаг за шагом.'],

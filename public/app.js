@@ -108,6 +108,15 @@ function initials(name) {
 
 function play(url, slow = false) {
   if (activeAudio) activeAudio.pause();
+  window.speechSynthesis?.cancel();
+  if(url.startsWith('speech:')){
+    if(!window.speechSynthesis) return flash('Браузер не поддерживает синтез речи');
+    const voice=new SpeechSynthesisUtterance(url.slice(7));
+    voice.lang='en-GB';
+    voice.rate=slow ? 0.72 : 0.94;
+    speechSynthesis.speak(voice);
+    return;
+  }
   const audio = new Audio(url);
   activeAudio = audio;
   audio.playbackRate = slow ? 0.75 : 1;
@@ -150,7 +159,7 @@ function supportLink() {
 function commercePage() {
   const offer = state.commerce;
   return `<article class="inner-page commerce-page"><div class="page-title"><h1>Полный курс английского</h1>
-     <p>400 уроков в 52 разделах. Пока оплата не подключена, весь курс открыт бесплатно.</p></div>
+     <p>400 уроков на восьми ступенях. Пока оплата не подключена, весь курс открыт бесплатно.</p></div>
     <div class="offer-panel">
       <div><span class="eyebrow">ЦИФРОВОЙ ДОСТУП</span><h2>${html(offer.product)}</h2>
         <p>Уроки с диалогами, аудированием, заданиями на составление фраз и письмом. В личном кабинете сохраняются результаты, слова и дневная цель.</p>
@@ -162,7 +171,7 @@ function commercePage() {
         <div><dt>365 дней</dt><dd>${number.format(offer.yearPrice)} ₽, разовый доступ</dd></div>
         <div><dt>Срок</dt><dd>С момента подтверждения оплаты и открытия доступа. Автоматического продления нет.</dd></div>
         <div><dt>Выдача</dt><dd>${html(offer.fulfilment)}</dd></div></dl>
-         <p class="purchase-status"><strong>Оформление заказа скоро</strong><span>Кнопки покупки доступны для ознакомления. Оплата пока не принимается, все уроки открыты бесплатно.</span></p>
+         <p class="purchase-status"><strong>Оформление заказа скоро</strong><span>Оплата пока не принимается, все уроки открыты бесплатно.</span></p>
         <a class="button button-secondary" href="#support">Задать вопрос ${icon('arrow',18)}</a>
       </div>
     </div><section class="offer-after"><h2>Перед покупкой</h2>
@@ -233,24 +242,20 @@ function dashboard() {
   return `<div class="dashboard">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-copy">
-        <span class="hero-tag">8 СТУПЕНЕЙ &nbsp; / &nbsp; ${units.length} РАЗДЕЛА &nbsp; / &nbsp; ${state.lessons.length} УРОКОВ</span>
-        <h1 id="hero-heading">Английский<br>для жизни<span>.</span></h1>
-        <p>${active ? 'Следующий урок · ' + html(active.title) : 'Курс пройден. Повтори знакомые выражения.'}</p>
+        <span class="hero-tag">АНГЛИЙСКИЙ　 /　 УРОК ${String(state.lessons.indexOf(active || current)+1).padStart(3,'0')}</span>
+        <h1 id="hero-heading">${html(active?.title || 'Курс пройден')}</h1>
+        <p>${html(active?.description || 'Повтори знакомые выражения.')}</p>
         <div class="hero-actions">${caption}</div>
       </div>
-      <div class="poster" aria-hidden="true">
-        <div class="hello">Hello!</div><i class="spark one">✦</i><i class="spark two">✦</i><i class="spark three">✳</i><div class="disc"></div>
-        <div class="orbit"></div><div class="shadow"></div>
-        <div class="buddy"><div class="band"></div><div class="ear left"></div><div class="ear right"></div>
-          <div class="face"><i></i><i></i><b></b></div>
-          <div class="foot first"></div><div class="foot last"></div>
-        </div>
-        <div class="wave">${'<i></i>'.repeat(9)}</div>
-      </div>
+      <img class="city" src="/london.svg" alt="">
     </section>
+    <nav class="levels" aria-label="Ступени курса">${Array.from({length:8},(_,i)=>{
+      const group=state.lessons.filter(l=>l.stage===i+1);
+      return `<button data-action="level" data-index="${i+1}" aria-label="Ступень ${i+1}. ${html(group[0].skill)}" aria-pressed="${current.stage===i+1}"><b>0${i+1}</b><span>${html(['Старт','Основы','Диалоги','Практика','Общение','Ситуации','Речь','Эксперт'][i])}</span><progress max="${group.length}" value="${group.filter(l=>l.id in state.completed).length}"></progress></button>`;
+    }).join('')}</nav>
     <div class="dashboard-grid">
       <section class="route-section" aria-labelledby="route-heading">
-        <div class="section-heading"><h2 id="route-heading">Твой маршрут</h2><span class="route-count">${done} / ${state.lessons.length} уроков</span></div>
+        <div class="section-heading"><h2 id="route-heading">Программа</h2><span class="route-count">${done} / ${state.lessons.length} уроков</span></div>
         <div class="catalog">
           <select id="unit" aria-label="Раздел курса">${units.map((unit, i) => {
             const lesson = state.lessons.find(item => item.unit === unit);
@@ -289,10 +294,10 @@ function lessonRow(lesson, index, activeId) {
   const blocked = locked(lesson);
   const active = lesson.id === activeId;
   return `<li class="lesson-item${active ? ' current' : ''}${completed ? ' completed' : ''}">
-    <span class="lesson-node ${lesson.color}">${icon(completed ? 'check' : lesson.icon, 23)}</span>
+    <span class="lesson-node ${lesson.color}">${completed ? icon('check',20) : String(index+1).padStart(2,'0')}</span>
     <button type="button" class="lesson-row" data-action="${blocked ? 'buy' : 'start'}" data-id="${lesson.id}" aria-label="${completed ? 'Повторить' : blocked ? 'Полный доступ' : 'Начать'}: ${html(lesson.title)}">
       <span class="lesson-text">
-        <span class="lesson-index">УРОК ${String(index + 1).padStart(2, '0')}${lesson.free ? '<span class="free-tag">Бесплатно</span>' : ''}</span>
+        <span class="lesson-index">${lesson.time} МИН · ${lesson.count} ЗАДАНИЙ${lesson.free ? '<span class="free-tag">Бесплатно</span>' : ''}</span>
         <strong>${html(lesson.title)}</strong><span class="lesson-description">${html(lesson.description)}</span>
       </span>
       <span class="lesson-end">${blocked ? icon('lock', 19) : completed ? icon('check', 20) : icon('arrow', 20)}</span>
@@ -502,7 +507,8 @@ function exercise() {
   let choices;
   if (type === 'pairs') choices = matching(question);
   else if (type === 'build') choices = chips(question);
-  else if (type === 'write') choices = `<label class="field-caption" for="written-answer">Твой ответ на английском</label><input id="written-answer" class="written" type="text" lang="en" maxlength="180" autocomplete="off" spellcheck="false" value="${html(run.answer ?? '')}" ${feedback ? 'readonly' : ''}>`;
+  else if (type === 'write' && step.stage === 8) choices = `<label class="field-caption" for="written-answer">Ответ на английском</label><textarea class="written" id="written-answer" rows="4" maxlength="420" spellcheck="false" lang="en" ${feedback?'readonly':''}>${html(run.answer??'')}</textarea>`;
+  else if (type === 'write') choices = `<label class="field-caption" for="written-answer">Твой ответ на английском</label><input id="written-answer" class="written" type="text" lang="en" maxlength="420" autocomplete="off" spellcheck="false" value="${html(run.answer ?? '')}" ${feedback ? 'readonly' : ''}>`;
   else choices = choiceOptions(question);
   return `<section class="study-card exercise-card">
     <p class="eyebrow">${types[type]}</p><h1 tabindex="-1">${html(question.prompt)}</h1>
@@ -585,6 +591,7 @@ async function checkAnswer(form) {
 }
 
 function exitLesson() {
+  window.speechSynthesis?.cancel();
   run = null;
   if (activeAudio) activeAudio.pause();
   if (dialog.open) dialog.close();
@@ -606,6 +613,12 @@ document.addEventListener('click', async event => {
     enableEffects();
     effect('yes');
     flash(muted ? 'Звуки ответов выключены' : 'Звуки ответов включены');
+  }
+  if (action === 'level') {
+    const group = state.lessons.filter(l=>l.stage===choice);
+    selectedUnit=(group.find(l=>!(l.id in state.completed)) || group[0]).unit;
+    render();
+    app.querySelector('.route-section').scrollIntoView({block:'start'});
   }
   if (action === 'refresh-users') await loadUsers();
   if (action === 'previous-unit' || action === 'next-unit') {

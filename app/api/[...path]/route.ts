@@ -66,7 +66,7 @@ async function state(owner: string, request: Request) {
       id: lesson.id, unit: lesson.unit, stage: lesson.stage, skill: lesson.skill, title: lesson.title,
       icon: lesson.icon, color: lesson.color, description: lesson.description, time: lesson.time,
       free: true, count: lesson.exercises.length,
-      words: lesson.id in completed ? await Promise.all(lesson.words.map(async ([text, meaning]: string[]) => ({ text, meaning, audio: await media(text) }))) : [],
+      words: lesson.id in completed ? await Promise.all(lesson.words.map(async ([text, meaning]: string[]) => ({ text, meaning, audio: lesson.stage === 8 ? 'speech:'+text : await media(text) }))) : [],
     }))),
   };
 }
@@ -82,7 +82,7 @@ async function question(exercise: any, support = false) {
 async function step(lesson: any, id: string, index: number, support = false) {
   return { id, title: lesson.title, lesson: lesson.id, stage: lesson.stage, skill: lesson.skill,
     index, total: lesson.exercises.length, question: lesson.exercises[index] ? await question(lesson.exercises[index], support) : null,
-    ...(index === 0 ? { intro: lesson.intro, introAudio: await media(lesson.intro[0]) } : {}) };
+    ...(index === 0 ? { intro: lesson.intro, introAudio: lesson.stage === 8 ? 'speech:'+lesson.intro[0] : await media(lesson.intro[0]) } : {}) };
 }
 async function execute(request: Request, route: string) {
   if (request.method !== "GET" && request.headers.get("sec-fetch-site") === "cross-site") error(403, "Запрос должен быть отправлен с этого сайта.");
