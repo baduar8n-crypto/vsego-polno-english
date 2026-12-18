@@ -23,15 +23,20 @@ const userById = (id: string) => db().prepare("SELECT * FROM users WHERE id=?").
 const adminById = (id: string) => db().prepare("SELECT id FROM admins WHERE id=?").bind(id).first();
 const allowed = (user: any) => Boolean(user?.full_access && (!user.access_expires || user.access_expires > Date.now()));
 const audio = async (text: string) => ({ url: await media(text) });
+function embedded(request: Request) {
+  return request.headers.get("X-Course-View") === "embedded";
+}
 async function session(request: Request) {
-  const token = request.headers.get("cookie")?.match(/(?:^|;\s*)vp_session=([a-f0-9]{64})/)?.[1];
+  const name = embedded(request) ? "__Host-vp_embed" : "vp_session";
+  const token = request.headers.get("cookie")?.split(/;\s*/).find(value => value.startsWith(name + "="))?.slice(name.length + 1);
   const record = token ? await db().prepare("SELECT * FROM sessions WHERE token=? AND expires>?").bind(await digest(token), Date.now()).first<any>() : null;
   return record || { owner: "g:" + crypto.randomUUID(), token: null };
 }
-async function newSession(owner: string, old?: any) {
+async function newSession(request: Request, owner: string, old?: any) {
   if (old?.token) await db().prepare("DELETE FROM sessions WHERE token=?").bind(old.token).run();
   const raw = random();
   await db().prepare("INSERT INTO sessions VALUES (?,?,?)").bind(await digest(raw), owner, Date.now() + month).run();
+  if (embedded(request)) return "__Host-vp_embed=" + raw + "; Path=/; HttpOnly; Secure; SameSite=None; Partitioned; Max-Age=2592000";
   return "vp_session=" + raw + "; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000";
 }
 async function input(request: Request) {
@@ -90,7 +95,7 @@ async function execute(request: Request, route: string) {
   const owner = current.owner;
   const user = await userById(owner);
   if (request.method === "GET" && route === "state") {
-    const cookie = current.token ? undefined : await newSession(owner);
+    const cookie = current.token ? undefined : await newSession(request, owner);
     return json(await state(owner, request), 200, cookie);
   }
   if (request.method === "POST" && ["register", "login"].includes(route)) {
@@ -118,12 +123,12 @@ async function execute(request: Request, route: string) {
       await db().prepare("UPDATE attempts SET owner=? WHERE owner=?").bind(nextOwner, owner).run();
       await db().prepare("DELETE FROM progress WHERE owner=?").bind(owner).run();
     }
-    return json(await state(nextOwner, request), 200, await newSession(nextOwner, current));
+    return json(await state(nextOwner, request), 200, await newSession(request, nextOwner, current));
   }
   if (request.method === "POST" && route === "logout") {
     await input(request);
     const nextOwner = "g:" + crypto.randomUUID();
-    return json(await state(nextOwner, request), 200, await newSession(nextOwner, current));
+    return json(await state(nextOwner, request), 200, await newSession(request, nextOwner, current));
   }
   if (request.method === "POST" && route === "profile") {
     if (!user) error(401, "Войди в аккаунт.");
@@ -140,7 +145,7 @@ async function execute(request: Request, route: string) {
     const salt = random();
     await db().prepare("UPDATE users SET salt=?,password_hash=? WHERE id=?").bind(salt, await hashPassword(body.password, salt), owner).run();
     await db().prepare("DELETE FROM sessions WHERE owner=?").bind(owner).run();
-    return json(await state(owner, request), 200, await newSession(owner));
+    return json(await state(owner, request), 200, await newSession(request, owner));
   }
   if (route.startsWith("admin/")) {
     if (!user || !await adminById(owner)) error(403, "Доступ только для администратора.");
@@ -163,7 +168,7 @@ async function execute(request: Request, route: string) {
     const body = await input(request);
     const lesson: any = courseMap.get(body.lesson);
     if (!lesson) error(404, "Урок не найден.");
-    const cookie = current.token ? undefined : await newSession(owner);
+    const cookie = current.token ? undefined : await newSession(request, owner);
     const id = crypto.randomUUID();
     await db().prepare("INSERT INTO attempts (id,owner,lesson,started) VALUES (?,?,?,?)").bind(id, owner, lesson.id, Date.now()).run();
     return json(await step(lesson, id, 0), 200, cookie);

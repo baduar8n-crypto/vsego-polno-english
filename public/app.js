@@ -87,7 +87,7 @@ function route() {
 async function api(path, data) {
   const response = await fetch('/api/' + path, {
     method: data ? 'POST' : 'GET',
-    headers: { 'X-Time-Zone': zone, ...(data ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { 'X-Time-Zone': zone, ...(window.parent !== window ? { 'X-Course-View': 'embedded' } : {}), ...(data ? { 'Content-Type': 'application/json' } : {}) },
     body: data ? JSON.stringify(data) : undefined,
   });
   const result = await response.json();
