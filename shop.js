@@ -7,7 +7,7 @@ export function shopPage(page, state, html, supportLink) {
     ? 'Первые два урока доступны бесплатно. Полный курс открывается на срок выбранного тарифа.'
     : 'Сейчас все 400 уроков открыты бесплатно. Платные тарифы начнут действовать после подключения кассы.';
   const contents = '400 интерактивных уроков на восьми ступенях, диалоги с озвучкой, аудирование, письменные задания и сборка фраз. В аккаунте сохраняются результаты, очки опыта, словарь пройденных уроков и дневная цель.';
-  const links = '<div class="button-row"><a href="#terms">Пользовательское соглашение</a><a href="#privacy">Политика конфиденциальности</a><a href="#support">Поддержка</a></div>';
+  const links = '<div class="button-row"><a href="https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64" target="_top">Пользовательское соглашение</a><a href="https://telegra.ph/Politika-konfidencialnosti-12-07-89" target="_top">Политика конфиденциальности</a><a href="#support">Поддержка</a></div>';
   if (page === 'catalog') return `<article class="inner-page commerce-page"><div class="page-title"><h1>Тарифы курса английского</h1><p>${period}</p></div>
     <div class="course-plans">${plans.map(plan => `<section class="panel"><h2>Полный курс на ${plan.days} дней</h2><p class="course-price">${price(plan.amount)}</p><p>${contents}</p>
     <p>Один платёж за ${plan.days} дней. Срок начинается с подтверждения оплаты. Продление — отдельная покупка.</p>

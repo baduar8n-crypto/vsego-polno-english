@@ -916,7 +916,7 @@ body,.shell,.sidebar,.topbar{background:#fafafa}
 .shell .button,.study-layout .button,dialog .button,.catalog select,.catalog .word-search,.panel,.offer-panel,.student select,dialog,.written,.chip,.match-option,.answer-option{border-radius:6px;box-shadow:none}
 .shell .button:hover,.study-layout .button:hover{box-shadow:none}
 .shell .brand-name{font:bold 23px var(--book);letter-spacing:-1px}
-.shell .brand-mark{border-radius:2px;transform:rotate(-6deg)}
+.shell .brand-mark{border-radius:25%;transform:none;background:none;padding:0;box-shadow:none}
 .dashboard,.inner-page{max-width:1440px}
 .dashboard .hero{background:#101010;color:white;min-height:320px;border:none;border-radius:8px;display:grid;grid-template-columns:49% 51%;align-items:center}
 .hero:before,.hero:after{display:none}

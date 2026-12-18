@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Всего полно — разговорный английский</title>
-  <link rel="icon" href="./favicon.svg">
+  <link rel="icon" href="./favicon.svg?v=book">
   <style>
     html, body { height: 100%; margin: 0; }
     body { display: flex; flex-direction: column; font-family: system-ui, sans-serif; }
@@ -18,7 +18,10 @@
   <script>
     const course = document.getElementById('course');
     const origin = 'https://vsego-polno-english.exuberantjelly32.chatgpt.site/';
+    const legalDestinations = {"terms":"https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64","privacy":"https://telegra.ph/Politika-konfidencialnosti-12-07-89"};
     function openRoute() {
+      const destination = legalDestinations[location.hash.slice(1)];
+      if (typeof destination === "string") { location.replace(destination); return; }
       const route = ['#route','#catalog','#checkout-30','#checkout-365','#profile','#words','#admin','#support','#privacy','#terms'].includes(location.hash) ? location.hash : '#route';
       course.src = origin + route;
     }
