@@ -1,4 +1,4 @@
-import {shopPage} from './shop.js';
+import {shopPage} from './shop.js?v=docs';
 import {api} from './guest.js';
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
@@ -133,8 +133,8 @@ function sidebar(page) {
 
 function footer() {
   return `<footer class="site-footer" aria-label="Информация о сайте">
-    <a href="#catalog">Полный курс</a><a href="https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64" target="_top">Пользовательское соглашение</a>
-    <a href="https://telegra.ph/Politika-konfidencialnosti-12-07-89" target="_top">Политика конфиденциальности</a><a href="#support">Поддержка</a>
+    <a href="#catalog">Полный курс</a><a href="#terms">Пользовательское соглашение</a>
+    <a href="#privacy">Политика конфиденциальности</a><a href="#support">Поддержка</a>
     <span>© ${new Date().getFullYear()} Всего полно</span>
   </footer>`;
 }
@@ -321,11 +321,7 @@ function accessButton(id, full, expires) {
     <button class="button button-green" data-action="access" data-id="${html(id)}" data-grant="true">${full ? 'Продлить' : 'Открыть'}</button>
     ${full ? `<button class="button button-secondary" data-action="access" data-id="${html(id)}" data-grant="false">Закрыть</button>` : ''}</div>`;
 }
-
-const legalDestinations = {"terms":"https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64","privacy":"https://telegra.ph/Politika-konfidencialnosti-12-07-89"};
 function render() {
-  const destination = legalDestinations[location.hash.slice(1)];
-  if (typeof destination === "string") { location.replace(destination); return; }
   if (!state) return;
   if (run) {
     renderLesson();
@@ -357,7 +353,7 @@ function auth(signup) {
       <label>Электронная почта<input name="email" type="email" required maxlength="254" autocomplete="username" placeholder="name@example.com"></label>
       <label>Пароль<input name="password" type="password" required ${signup ? 'minlength="10"' : ''} maxlength="128" autocomplete="${signup ? 'new-password' : 'current-password'}" ${signup ? 'aria-describedby="password-hint"' : ''}>${signup ? '<small id="password-hint">Минимум 10 символов.</small>' : ''}</label>
       ${signup ? '<label>Повтори пароль<input name="confirm" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label>' : ''}
-      ${signup ? '<p class="form-legal">Создавая аккаунт, вы принимаете <a href="https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64" target="_top">соглашение</a> и знакомитесь с <a href="https://telegra.ph/Politika-konfidencialnosti-12-07-89" target="_top">политикой конфиденциальности</a>.</p>' : ''}
+      ${signup ? '<p class="form-legal">Создавая аккаунт, вы принимаете <a href="#terms">соглашение</a> и знакомитесь с <a href="#privacy">политикой конфиденциальности</a>.</p>' : ''}
       <p class="form-message" aria-live="polite" hidden></p>
       <button class="button button-green full" type="submit">${signup ? 'Зарегистрироваться' : 'Войти'}</button>
     </form>
