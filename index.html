@@ -21,7 +21,7 @@
 
     function openRoute() {
       const route = ['#route','#catalog','#checkout-30','#checkout-365','#profile','#words','#admin','#support','#privacy','#terms'].includes(location.hash) ? location.hash : '#route';
-      course.src = origin + '?v=docs' + route;
+      course.src = origin + '?v=legal-text' + route;
     }
     openRoute();
     window.addEventListener('hashchange', openRoute);
