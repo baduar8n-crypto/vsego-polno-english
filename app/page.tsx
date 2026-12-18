@@ -4,6 +4,6 @@ export default function Home() {
     <div id="app"><div className="loading-screen"><span className="brand-name">всего полно<span>.</span></span><p>Загружаем маршрут…</p></div></div>
     <dialog id="dialog" aria-labelledby="dialog-title" />
     <div id="toast" className="toast" role="status" hidden />
-    <script type="module" src="/app.js" />
+    <script type="module" src="/app.js?v=docs" />
   </>;
 }
