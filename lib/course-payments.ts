@@ -25,7 +25,7 @@ export async function checkout(owner: string, days: unknown) {
   const id = crypto.randomUUID();
   await orders();
   await db().prepare("INSERT INTO course_orders(id,owner,days,amount) VALUES(?,?,?,?)").bind(id,owner,days,amount).run();
-  const back = "https://baduar8n-crypto.github.io/vsego-polno-english/#profile";
+  const back = "https://vsegopolno.github.io/#profile";
   const response = await fetch("https://rollypay.io/api/v1/payments", {
     method:"POST", redirect:"error", headers:{"Content-Type":"application/json","X-API-Key":settings().ROLLYPAY_API_KEY!,"X-Nonce":crypto.randomUUID()},
     body:JSON.stringify({order_id:id,amount,payment_currency:"RUB",description:"Всего полно — курс английского на "+days+" дней",success_redirect_url:back,fail_redirect_url:back})

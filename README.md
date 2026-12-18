@@ -1,6 +1,6 @@
 # Всего полно — английский язык
 
-Рабочий сайт: https://baduar8n-crypto.github.io/vsego-polno-english/
+Рабочий сайт: https://vsegopolno.github.io/
 
 GitHub Pages открывает курс в защищённом фрейме с действующего сервера https://vsego-polno-english.exuberantjelly32.chatgpt.site/. Аккаунты и результаты обоих адресов хранятся в одной базе D1. Встроенный кабинет использует отдельную сессионную cookie с атрибутом Partitioned.
 

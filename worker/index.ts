@@ -26,7 +26,7 @@ const worker = {
     const response = await runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
     if (!response.headers.get("content-type")?.includes("text/html")) return response;
     const framed = new Response(response.body, response);
-    framed.headers.append("Content-Security-Policy", "frame-ancestors 'self' https://baduar8n-crypto.github.io");
+    framed.headers.append("Content-Security-Policy", "frame-ancestors 'self' https://vsegopolno.github.io https://baduar8n-crypto.github.io");
     return framed;
   },
 };
