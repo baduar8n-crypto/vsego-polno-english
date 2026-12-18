@@ -1,1 +1,32 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Всего полно — разговорный английский</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./styles.css"></head><body><div id="app"><div class="loading-screen">Загружаем маршрут…</div></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog><div id="toast" class="toast" role="status" hidden></div><script type="module" src="./app.js"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Всего полно — разговорный английский</title>
+  <link rel="icon" href="./favicon.svg">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; font-family: system-ui, sans-serif; }
+    iframe { width: 100%; flex: 1; min-height: 0; border: 0; }
+    aside { padding: .5rem 1rem; text-align: center; background: #eff5f1; }
+  </style>
+</head>
+<body>
+  <aside hidden id="previous"><a href="./guest.html">Посмотреть прежние результаты гостя в этом браузере</a></aside>
+  <iframe id="course" title="Курс английского языка «Всего полно»" allow="autoplay"></iframe>
+  <script>
+    const course = document.getElementById('course');
+    const origin = 'https://vsego-polno-english.exuberantjelly32.chatgpt.site/';
+    function openRoute() {
+      const route = ['#route','#catalog','#profile','#words','#admin','#support','#privacy','#terms'].includes(location.hash) ? location.hash : '#route';
+      course.src = origin + route;
+    }
+    openRoute();
+    window.addEventListener('hashchange', openRoute);
+    try {
+      document.getElementById('previous').hidden = !Object.keys(localStorage).some(key => key.startsWith('vp-english:lesson:'));
+    } catch {}
+  </script>
+</body>
+</html>
