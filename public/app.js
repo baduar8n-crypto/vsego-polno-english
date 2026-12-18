@@ -1,4 +1,4 @@
-import {shopPage} from './shop.js?v=docs';
+import {shopPage} from './shop.js?v=legal-text';
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
 const toast = document.querySelector('#toast');
