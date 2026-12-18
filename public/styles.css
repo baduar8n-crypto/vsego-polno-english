@@ -968,3 +968,8 @@ body:has(.study-layout){background:#171717}
 @media(max-width:799px){.shell .sidebar{position:fixed;display:flex;justify-content:center;align-items:center;height:auto;z-index:20}.sidebar nav{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:none;gap:0}.sidebar .nav-link{flex-direction:column;padding:5px 0;gap:4px;font-size:10px}.levels{grid-template-columns:repeat(4,1fr);margin:14px 0 24px}.dashboard-grid{grid-template-columns:1fr;gap:24px}.dashboard .hero{min-height:260px}.levels span{font-size:12px}.levels button{gap:3px}.hero .hero-copy h1{font-size:36px}}
 @media(max-width:600px){.dashboard .hero{grid-template-columns:1fr}.hero .hero-copy{padding:24px 22px 0}.hero .hero-copy h1{font-size:39px;margin:14px 0}.hero .city{max-height:165px;object-position:bottom right}.hero .hero-copy p{font-size:14px}.hero-actions{margin-top:16px}.dashboard{padding-inline:14px}.lesson-item{grid-template-columns:30px minmax(0,1fr)}.lesson-item .lesson-text strong{font-size:17px}.lesson-index{font-size:10px}.lesson-item .lesson-row{padding:14px 4px}.widgets{grid-template-columns:1fr}.study-layout{padding-top:12px}.study-card .example strong{font-size:19px}.shell .brand-name{font-size:18px}.levels button{padding:7px 3px}.top-actions{gap:7px}.metric.flame{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.course-plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:1rem; }
+.course-plans .panel { display:flex; flex-direction:column; align-items:flex-start; }
+.course-plans .button { margin-top:auto; }
+.course-price { font-size:2rem; font-weight:800; margin:.5rem 0; }

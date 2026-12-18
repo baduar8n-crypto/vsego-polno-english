@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { course, phrases, isCorrect, solution } from "../../../course.mjs";
 import commerce from "../../../commerce.json";
+import { callback, checkout, paymentsReady, purchasedUntil } from "../../../lib/course-payments";
 
 export const dynamic = "force-dynamic";
 const db = () => env.DB as D1Database;
@@ -48,6 +49,7 @@ async function input(request: Request) {
 }
 async function state(owner: string, request: Request) {
   const user = await userById(owner);
+  const paidUntil = user && paymentsReady() ? await purchasedUntil(owner) : 0;
   const rows = await db().prepare("SELECT lesson,best FROM progress WHERE owner=?").bind(owner).all<any>();
   const completed = Object.fromEntries(rows.results.map(row => [row.lesson, row.best]));
   const history = await db().prepare("SELECT lesson,finished FROM attempts WHERE owner=? AND finished>?").bind(owner, Date.now() - 367 * 86400000).all<any>();
@@ -62,15 +64,15 @@ async function state(owner: string, request: Request) {
   const phrase = phrases[(new Date(today).getUTCDay() + 6) % phrases.length];
   return {
     user: user ? { name: user.name, email: user.email, admin: Boolean(await adminById(owner)),
-      fullAccess: allowed(user), accessExpires: user.access_expires } : null,
+      fullAccess: allowed(user) || paidUntil > Date.now(), accessExpires: allowed(user) && !user.access_expires ? null : Math.max(user.access_expires || 0, paidUntil) || null } : null,
     goal: user?.goal ?? 1, completed, streak, today: history.results.filter(row => day(row.finished) === today).length,
     xp: Object.values(completed).reduce((sum: number, best: any) => sum + 10 + best * 2, 0),
     week: Array.from({ length: 7 }, (_, i) => ({ date: dateAt(i - 6), done: dates.has(dateAt(i - 6)) })),
-    phrase: { text: phrase[0], meaning: phrase[1], audio: await media(phrase[0]) }, commerce,
+    phrase: { text: phrase[0], meaning: phrase[1], audio: await media(phrase[0]) }, commerce: {...commerce, paymentsReady: paymentsReady()},
     lessons: await Promise.all(course.map(async (lesson: any) => ({
       id: lesson.id, unit: lesson.unit, stage: lesson.stage, skill: lesson.skill, title: lesson.title,
       icon: lesson.icon, color: lesson.color, description: lesson.description, time: lesson.time,
-      free: true, count: lesson.exercises.length,
+      free: !paymentsReady() || course.slice(0,2).includes(lesson), count: lesson.exercises.length,
       words: lesson.id in completed ? await Promise.all(lesson.words.map(async ([text, meaning]: string[]) => ({ text, meaning, audio: lesson.stage === 8 ? 'speech:'+text : await media(text) }))) : [],
     }))),
   };
@@ -90,10 +92,15 @@ async function step(lesson: any, id: string, index: number, support = false) {
     ...(index === 0 ? { intro: lesson.intro, introAudio: lesson.stage === 8 ? 'speech:'+lesson.intro[0] : await media(lesson.intro[0]) } : {}) };
 }
 async function execute(request: Request, route: string) {
+  if (request.method === "POST" && route === "rollypay/callback") return callback(request);
   if (request.method !== "GET" && request.headers.get("sec-fetch-site") === "cross-site") error(403, "Запрос должен быть отправлен с этого сайта.");
   const current = await session(request);
   const owner = current.owner;
   const user = await userById(owner);
+  if (request.method === "POST" && route === "checkout") {
+    if (!user) error(401, "Войди в аккаунт, чтобы оформить доступ.");
+    return checkout(owner, (await input(request)).days);
+  }
   if (request.method === "GET" && route === "state") {
     const cookie = current.token ? undefined : await newSession(request, owner);
     return json(await state(owner, request), 200, cookie);
@@ -168,6 +175,7 @@ async function execute(request: Request, route: string) {
     const body = await input(request);
     const lesson: any = courseMap.get(body.lesson);
     if (!lesson) error(404, "Урок не найден.");
+    if (paymentsReady() && !course.slice(0,2).includes(lesson) && !allowed(user) && (!user || await purchasedUntil(owner) <= Date.now())) error(403, "Для этого урока нужен полный доступ.");
     const cookie = current.token ? undefined : await newSession(request, owner);
     const id = crypto.randomUUID();
     await db().prepare("INSERT INTO attempts (id,owner,lesson,started) VALUES (?,?,?,?)").bind(id, owner, lesson.id, Date.now()).run();
