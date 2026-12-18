@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">
+<defs>
+ <pattern id="lights" width="12" height="15" patternUnits="userSpaceOnUse"><path stroke="#aaa" stroke-width="3" d="M4 3v6"/></pattern>
+ <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="#777"/></pattern>
+ <g id="tower" stroke="#101010" stroke-width="2" fill="#eee">
+ <path d="M-36 268v-44h5V120h62v104h5v44Z"/><path fill="#151515" d="M-15 268v-63q15-34 30 0v63"/>
+ <path fill="url(#hatch)" d="M-30 126h60v53h-60z"/><path d="M-33 120 0 55l33 65z" fill="#444"/><path d="M0 55v65h32z" fill="#161616"/>
+ <path stroke="white" stroke-width="1" d="M0 60V26l18 6-18 5M-29 88V68M29 88V68"/>
+ <g id="turret"><path d="M-36 226v-99l-3-5v-12l10-31 10 31v12l-3 5v99z"/><path d="M-29 137v37m0 10v32m-9-102h18m-18 7h18" stroke-width="4"/></g>
+ <use href="#turret" transform="scale(-1 1)"/>
+ <path d="M-38 226h76v9h-76zM-36 119h72v8h-72zM-42 264h84v10h-84z"/><path d="M-13 140v24m13-24v24m13-24v24" stroke-width="6"/>
+ </g>
+ <g id="star" fill="#fff"><path d="M0-8Q0 0 7 0 0 0 0 8 0 0-7 0 0 0 0-8"/></g>
+</defs>
+<style>@media(prefers-reduced-motion:no-preference){#boat{animation:drift 16s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(105px)}}}</style>
+<circle cx="362" cy="149" r="124" fill="#f6f6f3"/>
+<g fill="#444"><path d="M70 264v-38h32v-20h29v29h32v-60h20v-19h18v102h62v-42h24v-40h20v69h35v-42h24v-45l24-45 9 128h65v-31h43v-46h27v40h25v-19h19v-43h27v53h35v69Z"/><path fill="url(#lights)" d="M162 260v-84h36v84M286 252v-75h20v75M506 250v-86h28v86M578 259V145h26v114"/></g>
+<g fill="none" stroke="#ddd" stroke-width="3"><path d="M20 245Q132 228 235 117H475Q535 197 655 231M20 252Q132 235 235 124H475Q535 204 655 238"/><path stroke-width="1" d="M90 233v16m23-25v26m23-39v39m23-58v58m23-76v76m23-98v98m299-96v96m22-75v75m22-57v57m22-46v46m22-34v34m22-25v25"/></g>
+<path fill="#121212" stroke="#eee" d="M222 120h250v15H222zM15 243h625v12H15z"/><path stroke="#ddd" stroke-dasharray="3 5" stroke-width="8" d="M226 127h240M15 249h625"/>
+<use href="#tower" x="235"/><use href="#tower" x="475"/>
+<g stroke="#888"><path d="M42 275h590M158 282h124m120 0h174m-337 7h119m94 0h56m-75 9h105m-330 4h119m73 12h98m-38 8h25M76 291h98m-55 21h119"/></g>
+<g id="boat" fill="#fff"><path d="M239 296h112l-15 11h-86zm23-3v-10h61v10zm11-13v-8h26v8z"/><path d="M268 288h51" stroke="#111" stroke-dasharray="5 3" stroke-width="5"/></g>
+<use href="#star" x="147" y="77"/><use href="#star" x="85" y="152"/><use href="#star" x="566" y="56"/><use href="#star" x="537" y="111"/>
+<path fill="none" stroke="#111" stroke-width="3" d="M320 75q8-2 13 6 3-9 13-11m20 22q6-2 10 4 2-7 10-8"/>
+</svg>

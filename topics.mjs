@@ -1,0 +1,43 @@
+// Title | model answer | translation | partner | alternative | vocabulary | usage
+export const topics = `Мой будильник|I get up at seven.|Я встаю в семь.|What time do you get up?|I go to bed at ten.|get up=вставать,seven=семь,go to bed=ложиться спать|Перед точным временем ставим at.
+На завтрак|I usually eat toast.|Обычно я ем тосты.|What do you eat for breakfast?|I eat at home.|usually=обычно,toast=тост,breakfast=завтрак|Usually ставим перед смысловым глаголом eat.
+Семейный альбом|This is my sister.|Это моя сестра.|Who is this girl?|This is her bag.|sister=сестра,girl=девочка,bag=сумка|This is помогает представить человека.
+Ключи пропали|They are under the sofa.|Они под диваном.|Where are my keys?|They are silver.|keys=ключи,under=под,sofa=диван|Keys во множественном числе, поэтому используем they are.
+Чья очередь?|I wash the dishes.|Я мою посуду.|What do you do after dinner?|I like clean plates.|wash=мыть,dishes=посуда,dinner=ужин|Wash the dishes — устойчивое сочетание для мытья посуды.
+Спокойной ночи|I am very tired.|Я очень устал.|Why are you going to bed early?|My bed is new.|tired=уставший,early=рано,very=очень|Для описания состояния после I нужен am.
+У фруктовой лавки|Two apples, please.|Два яблока, пожалуйста.|How many apples would you like?|The red ones, please.|apple=яблоко,two=два,red=красный|How many спрашивает о количестве. После two добавляем к apple окончание s.
+Столик у окна|A table for two, please.|Столик на двоих, пожалуйста.|How many people are there in your group?|By the window, please.|table=столик,window=окно,people=люди|For two означает «на двоих».
+Меню на английском|Does this soup contain meat?|В этом супе есть мясо?|I can check the ingredients for you.|Can we sit outside?|soup=суп,meat=мясо,ingredients=ингредиенты|После does глагол contain сохраняет начальную форму.
+Что на десерт?|I would like some cake.|Я хотел бы немного торта.|What would you like for dessert?|I would like some soup.|cake=торт,dessert=десерт,some=немного|Would like звучит вежливо при заказе.
+Без сахара|No sugar, thanks.|Без сахара, спасибо.|Do you take sugar in your tea?|Just a small cup.|sugar=сахар,cup=чашка,small=маленький|Короткий ответ No sugar уточняет, от чего ты отказываешься.
+Счёт за ужин|Could we have the bill?|Можно нам счёт?|Have you finished your meal?|Could we see the breakfast menu?|bill=счёт,meal=приём пищи,finished=закончили|Could we have — вежливая просьба от лица всей компании.
+Прогноз на завтра|It will rain tomorrow.|Завтра будет дождь.|What will the weather be like tomorrow?|It rained yesterday.|tomorrow=завтра,rain=дождь,yesterday=вчера|Will перед глаголом помогает сделать прогноз.
+Выбираем куртку|It is too cold outside.|На улице слишком холодно.|Why do you need a jacket?|It is warm inside.|cold=холодно,outside=снаружи,jacket=куртка|Too перед прилагательным означает «слишком».
+На прогулке|Let’s walk along the river.|Давай пройдёмся вдоль реки.|Where shall we walk?|I walk every morning.|walk=гулять,along=вдоль,river=река|Along описывает движение вдоль чего-либо.
+День на пляже|I can swim well.|Я умею хорошо плавать.|Can you swim?|I like the beach.|swim=плавать,well=хорошо,beach=пляж|После can используем глагол без to.
+Велопрокат|I need a bike for an hour.|Мне нужен велосипед на час.|How long do you need the bike for?|The blue bike, please.|bike=велосипед,hour=час,need=нуждаться|For указывает длительность. В hour буква h не произносится, поэтому говорим an hour.
+Пикник в парке|Bring a blanket, please.|Принеси плед, пожалуйста.|What should I bring to the picnic?|At noon, please.|bring=приносить,blanket=плед,noon=полдень|Просьбу можно начать с глагола и смягчить словом please.
+Заселение в отель|I have a reservation.|У меня есть бронь.|Are you here to check in?|I need to check out.|reservation=бронь,check in=заселиться,check out=выселиться|Have означает «иметь». Фраза пригодится и в ресторане.
+На каком этаже?|My room is on the third floor.|Мой номер на третьем этаже.|Which floor are you on?|My room is quite big.|room=номер,third=третий,floor=этаж|Для этажа используем on и порядковое числительное.
+На стойке регистрации|Could I get another towel?|Можно мне ещё одно полотенце?|Do you need anything for the bathroom?|Could I book a taxi?|towel=полотенце,another=ещё один,bathroom=ванная|Another объединяет значения «ещё» и «один».
+В аэропорту|I have one suitcase.|У меня один чемодан.|How many bags are you checking in?|My flight is at six.|suitcase=чемодан,flight=рейс,one=один|One подчёркивает точное количество.
+У выхода на посадку|Boarding starts at nine.|Посадка начинается в девять.|When does boarding start?|At gate five.|boarding=посадка,gate=выход на посадку,nine=девять|Для расписания подходит настоящее время. К start добавляем s.
+В такси|Take me to the airport, please.|Отвезите меня в аэропорт, пожалуйста.|Where are you going?|In ten minutes.|airport=аэропорт,take=отвезти,minutes=минуты|Take me to указывает водителю пункт назначения.
+На связи|Can you hear me?|Ты меня слышишь?|Your microphone is on now.|Where is my notebook?|hear=слышать,microphone=микрофон,now=сейчас|В вопросе can ставим перед you.
+Плохой сигнал|Please say that again.|Пожалуйста, скажите это ещё раз.|The signal is weak.|The screen is bright.|again=снова,weak=слабый,signal=сигнал|Say that again помогает переспросить собеседника.
+Зарядка для телефона|My battery is low.|У меня садится батарея.|Why do you need a charger?|My phone is new.|battery=батарея,charger=зарядное устройство,low=низкий|Low battery означает низкий заряд.
+Отправляем фото|Send me the photo, please.|Пришли мне фото, пожалуйста.|What should I send you?|My email is short.|send=отправлять,photo=фотография,short=короткий|После send можно сразу указать получателя, затем предмет.
+Видеозвонок|I cannot see your screen.|Я не вижу твой экран.|Is my screen visible?|I can hear the music.|screen=экран,see=видеть,visible=видимый|Cannot пишется слитно. В разговоре часто звучит can’t.
+Доступ в интернет|What is the Wi-Fi password?|Какой пароль от вайфая?|You can use our Wi-Fi.|What is your address?|password=пароль,use=использовать,address=адрес|В вопросе с what глагол is идёт перед подлежащим.
+Первый день в офисе|I work in sales.|Я работаю в отделе продаж.|Which department do you work in?|I work on Mondays.|sales=продажи,department=отдел,work=работать|In перед названием отдела указывает сферу работы.
+Время обеда|Our break starts at twelve.|Наш перерыв начинается в двенадцать.|When is your lunch break?|In the kitchen.|break=перерыв,twelve=двенадцать,kitchen=кухня|Our означает «наш». Для времени начала используем at.
+На уроке|How do you spell it?|Как это пишется по буквам?|My surname is Wright.|How old are you?|spell=произносить по буквам,surname=фамилия,old=старый|How do you spell…? помогает уточнить написание.
+Карандаш на минутку|Can I borrow a pencil?|Можно одолжить карандаш?|You can use my stationery.|Can I open the window?|borrow=брать взаймы,pencil=карандаш,stationery=канцелярские принадлежности|Borrow означает взять на время, lend — дать на время.
+Срок сдачи|It is due on Friday.|Сдать нужно в пятницу.|When is the report due?|It is five pages long.|report=отчёт,Friday=пятница,pages=страницы|Due указывает срок сдачи. Перед днём недели ставим on.
+Работа из дома|I am working from home today.|Сегодня я работаю из дома.|Where are you working today?|I start at eight.|today=сегодня,home=дом,eight=восемь|Am working описывает временную ситуацию.
+Любимая музыка|I love listening to jazz.|Я обожаю слушать джаз.|What music do you like?|I like playing tennis.|jazz=джаз,listen=слушать,music=музыка|Перед названием того, что слушаем, ставим to.
+В кино|The film starts in ten minutes.|Фильм начнётся через десять минут.|How soon does the film start?|It lasts two hours.|film=фильм,ten=десять,last=длиться|In с отрезком времени означает «через».
+В музее|Can I take pictures here?|Здесь можно фотографировать?|This is our main gallery.|Can I change my seat?|pictures=фотографии,gallery=галерея,here=здесь|Take pictures означает «фотографировать». Can I помогает спросить разрешение.
+Вчерашний матч|We won the game.|Мы выиграли игру.|How did the match end?|We play every week.|won=выиграли,game=игра,week=неделя|Won — форма прошедшего времени глагола win.
+День рождения|My birthday is in May.|Мой день рождения в мае.|When is your birthday?|I am twenty.|birthday=день рождения,May=май,twenty=двадцать|Перед месяцем ставим in. Названия месяцев пишем с заглавной буквы.
+Планы на каникулы|I want to visit London.|Я хочу посетить Лондон.|Which city do you want to visit?|I travel by train.|visit=посетить,city=город,travel=путешествовать|После want ставим to и глагол. После visit сразу называем место.`.split('\n');
